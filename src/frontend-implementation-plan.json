@@ -1,0 +1,67 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Study Avatar — Android debug APK packaging + web download CTA",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "summary": "Enable producing an installable Android debug APK build artifact for testing (min SDK 22) from the current web app via Capacitor/Gradle.",
+      "acceptanceCriteria": [
+        "Running the documented Android build commands produces a debug APK successfully.",
+        "The generated APK installs and launches on an Android device/emulator (minimum SDK 22) and loads the app UI."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/scripts/build-android-debug-apk.sh",
+          "operation": "create",
+          "description": "Add a copy/paste-friendly build script that: installs deps, builds the web app, syncs Capacitor Android, and runs the Gradle debug build to generate a debug APK (no backend changes; no auth/subscription logic changes)."
+        },
+        {
+          "path": "frontend/android/app/build.gradle",
+          "operation": "modify",
+          "description": "Confirm/adjust Android debug build compatibility for minSdkVersion 22 and ensure debug builds are producible via Gradle (e.g., verify SDK/JDK settings remain compatible with the documented build commands)."
+        },
+        {
+          "path": "frontend/public/downloads/study-avatar-debug.apk",
+          "operation": "create",
+          "description": "Add the downloadable debug APK file that web users can fetch (this should be the built artifact copied from the Android build output for distribution/testing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add a prominent “Download Android APK” CTA on the landing page for web users, and hide/replace it when running inside the Android Capacitor wrapper.",
+      "acceptanceCriteria": [
+        "On the landing page, a user can see a “Download Android APK” button/link in English and download an .apk file.",
+        "The download CTA is hidden (or replaced with a non-download message) when the app is detected as running on Android via Capacitor."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Pass the existing Capacitor-Android detection state (isAndroid) down to the landing page so the landing UI can conditionally render the APK download CTA only for web users."
+        },
+        {
+          "path": "frontend/src/pages/LandingSection.tsx",
+          "operation": "modify",
+          "description": "Add a prominent “Download Android APK” CTA that links to the static file at frontend/public/downloads/study-avatar-debug.apk when not running in Capacitor Android; when running in Capacitor Android, hide or replace the CTA with a non-download message. Use the shadcn-ui Button component to render the CTA. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Update Android build documentation with exact commands and the exact APK output path for distribution/download.",
+      "acceptanceCriteria": [
+        "The README contains complete, copy/paste-ready steps (no truncated sections) for building the debug APK.",
+        "The README states the final APK output location (relative path) that matches the actual build output."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/README.md",
+          "operation": "modify",
+          "description": "Replace/complete the build guide with end-to-end, copy/paste-ready commands to generate the debug APK, and explicitly state the output location (relative path), e.g., frontend/android/app/build/outputs/apk/debug/app-debug.apk. Also document copying/renaming the artifact into frontend/public/downloads/study-avatar-debug.apk so the landing-page download link serves the correct file."
+        }
+      ]
+    }
+  ]
+}

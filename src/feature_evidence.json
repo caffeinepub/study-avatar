@@ -1,0 +1,63 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-produce-an-android-debug-apk-build-artifact-for-the-current-web-app-so-it-can-be-downloaded-and-installed-on-android-devices-for-testing",
+      "featureTitle": "Produce an Android **debug APK** build artifact for the current web app so it can be downloaded and installed on Android devices for testing.",
+      "files": [
+        "frontend/scripts/build-android-debug-apk.sh"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-prominent-download-android-apk-call-to-action-on-the-landing-page-for-web-users-not-when-running-inside-the-android-capacitor-wrapper-that-links-to-a-downloadable-apk-file",
+      "featureTitle": "Add a prominent **“Download Android APK”** call-to-action on the landing page for web users (not when running inside the Android Capacitor wrapper) that links to a downloadable APK file.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/LandingSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-android-build-documentation-so-it-clearly-lists-the-exact-commands-to-generate-the-apk-and-the-exact-filesystem-path-where-the-apk-output-can-be-found-for-distribution-download",
+      "featureTitle": "Update the Android build documentation so it clearly lists the exact commands to generate the APK and the exact filesystem path where the APK output can be found for distribution/download.",
+      "files": [
+        "frontend/README.md"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "kind": "build_request",
+  "title": "Generate a downloadable Android APK",
+  "projectName": "Study Avatar",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "text": "Produce an Android **debug APK** build artifact for the current web app so it can be downloaded and installed on Android devices for testing.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "transforme o site em APK para download"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Running the documented Android build commands produces a debug APK successfully.",
+        "The generated APK installs and launches on an Android device/emulator (minimum SDK 22) and loads the app UI."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Add a prominent **“Download Android APK”** call-to-action on the landing page for web users (not when running inside the Android Capacitor wrapper) that links to a downloadable APK file.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "transforme o site em APK para download"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On the landing page, a user can see a “Download Android APK” button/link in English and download an .apk file.",
+        "The download CTA is hidden (or replaced with a non-download message) when the app is detected as running on Android via Capacitor."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Update the Android build documentation so it clearly lists the exact commands to generate the APK and the exact filesystem path where the APK output can be found for distribution/download.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "transforme o site em APK para download"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The README contains complete, copy/paste-ready steps (no truncated sections) for building the debug APK.",
+        "The README states the final APK output location (relative path) that matches the actual build output."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify backend canister architecture (single Motoko actor) or introduce additional backend services.",
+    "Do not edit files under frontend/src/components/ui or other frontend immutable paths listed in SYSTEM_CONTEXT.",
+    "Do not change the app’s core features or authentication/subscription logic as part of APK packaging."
+  ],
+  "nonGoals": [
+    "Creating a signed release APK or Play Store/AAB publishing flow.",
+    "Adding third-party mobile analytics, push notifications, or native-only features."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

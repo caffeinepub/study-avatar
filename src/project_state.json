@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "AI study app with an intelligent avatar for Q&A, offering subscription plans (Pro, Hack, Insano) priced at R$30/R$40/R$140 per month with user-controlled cancellation and tier-based feature access.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-sign-in-and-show-a-signed-in-user-experience-profile-area-sign-out-so-subscriptions-and-study-data-are-tied-to-the-authenticated-principal",
+      "title": "Implement Internet Identity sign-in and show a signed-in user experience (profile area, sign out) so subscriptions and study data are tied to the authenticated principal.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-subscription-lifecycle-actions-allow-a-signed-in-user-to-start-a-subscription-to-any-plan-and-to-cancel-at-any-time-with-clear-ui-feedback-and-persisted-backend-state",
+      "title": "Add subscription lifecycle actions: allow a signed-in user to start a subscription to any plan and to cancel at any time, with clear UI feedback and persisted backend state.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-intelligent-study-avatar-q-a-experience-a-chat-like-interface-where-users-ask-questions-and-the-avatar-answers-using-the-user-s-saved-study-notes-cards-and-built-in-study-guidance-no-external-ai-service-dependency",
+      "title": "Build the “intelligent study avatar” Q&A experience: a chat-like interface where users ask questions and the avatar answers using the user’s saved study notes/cards and built-in study guidance (no external AI service dependency).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enforce-plan-based-feature-gating-in-the-ui-and-backend-using-explicit-entitlements-free-pro-hack-insano-should-unlock-progressively-more-capabilities-for-the-study-avatar-and-study-tools",
+      "title": "Enforce plan-based feature gating in the UI and backend using explicit entitlements: Free, Pro, Hack, Insano should unlock progressively more capabilities for the study avatar and study tools.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-app-wide-coherent-visual-theme-and-layout-for-a-study-product-featuring-an-avatar-typography-color-palette-components-spacing-and-apply-it-consistently-across-landing-chat-notes-and-plans-screens-avoid-blue-purple",
+      "title": "Add an app-wide coherent visual theme and layout for a study product featuring an avatar (typography, color palette, components, spacing), and apply it consistently across landing, chat, notes, and plans screens (avoid blue/purple).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-custom-static-images-for-the-app-logo-avatar-illustrations-and-render-them-from-frontend-static-assets-do-not-serve-images-via-the-backend",
+      "title": "Generate custom static images for the app (logo + avatar illustrations) and render them from frontend static assets (do not serve images via the backend).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-android-apk-packaging-support-for-the-existing-react-frontend-so-the-app-can-be-built-and-installed-on-android-devices-for-testing-i-e-produce-a-debug-apk-as-an-artifact-without-changing-the-app-s-core-features",
+      "title": "Add Android APK packaging support for the existing React frontend so the app can be built and installed on Android devices for testing (i.e., produce a debug APK as an artifact), without changing the app’s core features.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-produce-an-android-debug-apk-build-artifact-for-the-current-web-app-so-it-can-be-downloaded-and-installed-on-android-devices-for-testing",
+      "title": "Produce an Android **debug APK** build artifact for the current web app so it can be downloaded and installed on Android devices for testing.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-prominent-download-android-apk-call-to-action-on-the-landing-page-for-web-users-not-when-running-inside-the-android-capacitor-wrapper-that-links-to-a-downloadable-apk-file",
+      "title": "Add a prominent **“Download Android APK”** call-to-action on the landing page for web users (not when running inside the Android Capacitor wrapper) that links to a downloadable APK file.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-android-build-documentation-so-it-clearly-lists-the-exact-commands-to-generate-the-apk-and-the-exact-filesystem-path-where-the-apk-output-can-be-found-for-distribution-download",
+      "title": "Update the Android build documentation so it clearly lists the exact commands to generate the APK and the exact filesystem path where the APK output can be found for distribution/download.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "AI study app with intelligent avatar interface for questions & answers",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Subscription system with plans Pro (R$30/mo), Hack (R$40/mo), Insano (R$140/mo)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Allow users to cancel subscriptions whenever they want",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Gate/add features based on subscription tier (plan-specific feature access)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Create a backend subscription model with three monthly plans: Pro (R$30/mo), Hack (R$40/mo), and Insano (R$140/mo), including plan metadata and feature entitlements that the app can enforce.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Package the app as an Android APK build for installation/testing",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Study Avatar",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

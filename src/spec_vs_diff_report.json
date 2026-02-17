@@ -1,0 +1,41 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T20:59:09.462Z",
+  "summary": "REQ-10 appears implemented via a landing-page “Download Android APK” CTA that is hidden when running inside Capacitor Android. A build script was added to generate/copy a debug APK. REQ-11 is not clearly satisfied because the README’s build steps are truncated/incomplete in the diff summary.",
+  "missing_requirements": [
+    {
+      "id": "REQ-11",
+      "requirement": "Update the Android build documentation so it clearly lists the exact commands to generate the APK and the exact filesystem path where the APK output can be found for distribution/download.",
+      "reason": "The modified README content shown stops right after introducing the automated script section and does not include complete, copy/paste-ready commands nor the final APK output path in the visible diff summary. Based on provided evidence, documentation completeness cannot be verified.",
+      "evidence": [
+        "frontend/README.md (shows '## Quick Build (Automated Script)' and then truncates without commands/path)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added an Android-specific unauthenticated notice about Internet Identity login opening in the default browser.",
+      "reason": "BuildRequest only asked to package a debug APK, add a download CTA, and update build documentation. This new runtime UI messaging is not part of those requirements.",
+      "evidence": [
+        "frontend/src/App.tsx (Alert: 'Android App Notice: Internet Identity login will open in your default browser...')"
+      ]
+    },
+    {
+      "description": "Added an Android-only landing-page message card indicating the user is already using the Android app.",
+      "reason": "REQ-10 requires hiding/replacing the download CTA when on Android via Capacitor, but does not request adding a specific celebratory message/card.",
+      "evidence": [
+        "frontend/src/pages/LandingSection.tsx (section: 'Message for users already on Android' with text \"You're already using the Android app! 🎉\")"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/README.md",
+    "frontend/scripts/build-android-debug-apk.sh",
+    "frontend/src/App.tsx",
+    "frontend/src/pages/LandingSection.tsx",
+    "project_state.json"
+  ]
+}

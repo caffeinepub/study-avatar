@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        /* Warm neutrals - cream to brown */
+        --background: 0.98 0.01 60;
+        --foreground: 0.25 0.02 40;
+        --card: 0.99 0.01 60;
+        --card-foreground: 0.25 0.02 40;
+        --popover: 0.99 0.01 60;
+        --popover-foreground: 0.25 0.02 40;
+        /* Warm amber primary */
+        --primary: 0.65 0.15 60;
+        --primary-foreground: 0.98 0.01 60;
+        /* Soft green secondary */
+        --secondary: 0.88 0.08 140;
+        --secondary-foreground: 0.25 0.02 40;
+        --muted: 0.94 0.02 60;
+        --muted-foreground: 0.50 0.02 40;
+        /* Warm green accent */
+        --accent: 0.75 0.12 140;
+        --accent-foreground: 0.98 0.01 60;
+        --destructive: 0.55 0.20 25;
+        --destructive-foreground: 0.98 0.01 60;
+        --border: 0.90 0.02 60;
+        --input: 0.90 0.02 60;
+        --ring: 0.65 0.15 60;
+        --chart-1: 0.65 0.15 60;
+        --chart-2: 0.75 0.12 140;
+        --chart-3: 0.55 0.10 100;
+        --chart-4: 0.70 0.14 80;
+        --chart-5: 0.60 0.12 160;
+    }
+
+    .dark {
+        --background: 0.18 0.02 40;
+        --foreground: 0.95 0.01 60;
+        --card: 0.22 0.02 40;
+        --card-foreground: 0.95 0.01 60;
+        --popover: 0.20 0.02 40;
+        --popover-foreground: 0.95 0.01 60;
+        --primary: 0.70 0.15 60;
+        --primary-foreground: 0.18 0.02 40;
+        --secondary: 0.30 0.03 40;
+        --secondary-foreground: 0.95 0.01 60;
+        --muted: 0.28 0.02 40;
+        --muted-foreground: 0.65 0.02 40;
+        --accent: 0.65 0.12 140;
+        --accent-foreground: 0.95 0.01 60;
+        --destructive: 0.60 0.20 25;
+        --destructive-foreground: 0.95 0.01 60;
+        --border: 0.30 0.02 40;
+        --input: 0.30 0.02 40;
+        --ring: 0.70 0.15 60;
+        --chart-1: 0.70 0.15 60;
+        --chart-2: 0.65 0.12 140;
+        --chart-3: 0.60 0.10 100;
+        --chart-4: 0.75 0.14 80;
+        --chart-5: 0.65 0.12 160;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+}
+
+@layer components {
+    .warm-gradient {
+        background: linear-gradient(135deg, oklch(0.98 0.01 60) 0%, oklch(0.94 0.03 50) 100%);
+    }
+    
+    .dark .warm-gradient {
+        background: linear-gradient(135deg, oklch(0.18 0.02 40) 0%, oklch(0.22 0.03 50) 100%);
+    }
+}
